@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
-import { loadMuted, play } from "@/lib/sound";
+import { play } from "@/lib/sound";
 
 /** Every click makes a sound and a neon pulse; items marked data-sound="nav" get their own sound. */
 export default function ClickFx() {
   useEffect(() => {
-    loadMuted();
     const onClick = (e: MouseEvent) => {
       const nav = (e.target as Element | null)?.closest?.('[data-sound="nav"]');
       play(nav ? "nav" : "click");

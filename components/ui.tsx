@@ -64,3 +64,11 @@ export function Heading({ tag, title, accent, intro }: { tag: string; title: str
     </Reveal>
   );
 }
+
+export function Download({ href }: { href: string }) {
+  return (
+    <a className="rgb" href={href} target="_blank" rel="noopener noreferrer">
+      <span>&#11015; Download Z Code</span>
+    </a>
+  );
+}

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isMuted, loadMuted, setMuted } from "@/lib/sound";
 
 const links = [
   { id: "about", label: "About" },
@@ -15,10 +14,8 @@ const links = [
 export default function Nav() {
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
-  const [sound, setSound] = useState(true);
 
   useEffect(() => {
-    setSound(!loadMuted());
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" }
@@ -41,14 +38,6 @@ export default function Nav() {
         ))}
       </nav>
       <div className="nav-tools">
-        <button
-          type="button"
-          data-sound="nav"
-          aria-pressed={sound}
-          onClick={() => { setMuted(!isMuted()); setSound(!isMuted()); }}
-        >
-          {sound ? "SFX ON" : "SFX OFF"}
-        </button>
         <button type="button" className="menu" data-sound="nav" aria-expanded={open} onClick={() => setOpen(!open)}>
           MENU
         </button>

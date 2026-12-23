@@ -1,5 +1,5 @@
-import { about, lifeos, profile, projects, skillGroups, strengths } from "@/data/resume";
-import { Button, Heading, Reveal, Tilt } from "./ui";
+import { about, lifeos, profile, projects, skillGroups, strengths, zcode } from "@/data/resume";
+import { Button, Download, Heading, Reveal, Tilt } from "./ui";
 
 export function Ticker() {
   const items = Array.from(new Set(skillGroups.flatMap((g) => g.items)));
@@ -25,6 +25,11 @@ export function About() {
           </div>
         </Reveal>
         <Reveal delay={0.1}>
+          <div className="cube-scene" aria-hidden>
+            <div className="cube">
+              {["AI", "API", "C++", "PY", "QT", "DB"].map((f) => <span key={f}>{f}</span>)}
+            </div>
+          </div>
           <Tilt className="panel">
             <h3>Problems I enjoy</h3>
             <ul className="bullets">{about.problems.map((p) => <li key={p}>{p}</li>)}</ul>
@@ -86,6 +91,22 @@ export function Projects() {
   return (
     <section id="projects" className="section wrap">
       <Heading tag="05 // Selected projects" title="Things I've" accent="built and explored." />
+      <Reveal>
+        <Tilt className="panel feature" strength={6}>
+          <div>
+            <p className="tag">Desktop app · C++ · Qt 6</p>
+            <h3>{zcode.title}: {zcode.subtitle}</h3>
+            <p>Code editor, terminal, system monitor, browser and API tester in one window, for Windows and Linux.</p>
+            <div className="chips">{zcode.stack.map((s) => <span key={s}>{s}</span>)}</div>
+            <div className="row">
+              <Download href={zcode.download} />
+              <Button href="#zcode">Explore Z Code</Button>
+            </div>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/zcode/editor.webp" alt="Z Code editor" width={1200} height={750} loading="lazy" />
+        </Tilt>
+      </Reveal>
       <div className="grid three">
         {projects.map((p, i) => (
           <Reveal key={p.num} delay={(i % 3) * 0.08}>

@@ -200,6 +200,7 @@ export const zcode = {
   title: "Z Code",
   subtitle: "A cyberpunk desktop development environment",
   repo: "https://github.com/nurmohammadsrizon/z-workspace",
+  download: "https://z-code-editor.netlify.app",
   description:
     "Z Code puts the tools a developer switches between all day into one window: write code, run it, watch the machine, browse the docs and test an API. It is a native desktop application written in C++ with Qt 6, for Windows and Linux.",
   shots: [
